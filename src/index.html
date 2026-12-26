@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>RetroOS</title>
+<meta name="description" content="A retro desktop in one HTML file, drawn entirely with code. Run JavaScript, make pixel art, play Minesweeper and pet the cat.">
+<meta name="theme-color" content="#141437">
+<meta property="og:title" content="RetroOS">
+<meta property="og:description" content="A retro desktop in one HTML file, drawn entirely with code.">
+<meta property="og:image" content="https://perrodevs.github.io/RetroOS/RetroOS.png">
+<meta property="og:url" content="https://perrodevs.github.io/RetroOS/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'><path fill='%23100f26' d='M0 0h8v7H0z'/><path fill='%230aaae9' d='M1 1h6v5H1z'/><path fill='%23100f26' d='M2 2h1v2H2zM5 2h1v2H5zM3 5h2v0z'/></svg>">
+<style>/*STYLES*/</style>
+</head>
+<body>
+<main id="desk">
+  <canvas id="wall" aria-hidden="true"></canvas>
+  <nav id="icons" aria-label="Desktop"></nav>
+</main>
+<footer id="bar">
+  <button id="start" class="up" type="button" aria-expanded="false" aria-controls="menu"></button>
+  <div id="tasks"></div>
+  <div id="tray" class="row down">
+    <button id="sound" type="button" aria-label="Sounds"></button>
+    <button id="full" type="button" aria-label="Full screen"></button>
+    <time id="clock"></time>
+  </div>
+</footer>
+<div id="menu" hidden><b>RetroOS</b></div>
+<div id="toast" class="box" role="status" hidden></div>
+<div id="screen"></div>
+<noscript>RetroOS is made of JavaScript. Turn it on to start.</noscript>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
