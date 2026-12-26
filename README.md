@@ -1,31 +1,74 @@
-# RetroOS 1.0
+# RetroOS
 
-Un escritorio noventero en un solo archivo HTML, con un paisaje en pixel art y aplicaciones en español. Creado para PolloDEV.
+A retro desktop that runs in your browser. The windows, the icons, the lighthouse and even the startup sound are made with code: one HTML file, no images, no audio files, no libraries.
 
-[English](#english)
+### [Turn it on](https://perrodevs.github.io/RetroOS/)
 
-![Escritorio de RetroOS con la ventana de bienvenida frente a un faro al atardecer](RetroOS.png)
+[![RetroOS at sunset, with RetroCode running a fireworks program and RetroMusic playing a song](RetroOS.png)](https://perrodevs.github.io/RetroOS/)
 
-## Empezar
+## What’s inside
 
-Descarga [index.html](https://github.com/Perrodevs/RetroOS/raw/refs/heads/main/index.html) y ábrelo en tu navegador. Funciona sin instalar dependencias y sin conexión.
+- **RetroCode**: a small code editor that runs JavaScript and HTML, with a console and a preview.
+- **RetroMusic**: three original songs played by a synthesizer. You can add your own audio files too.
+- **Minesweeper**: three sizes, and the first click is always safe.
+- **Pixel Paint, Notes, Calculator** and **Orbit**, a tiny arcade game.
+- **Terminal**: type `help`. It can run the programs you write in RetroCode.
+- **RetroHub**: my GitHub profile and all my public projects, live. Read a README, look through the files, or open a project in its own window.
+- **Mochi**: a black cat who lives on the taskbar. You can pet him.
 
-- **Escritorio** — Abre los iconos con un clic, arrastra las ventanas por la barra de título y haz doble clic para maximizar. En Inicio encontrarás la calculadora y los fondos de pantalla.
-- **Documentos** — Crea una nota o un dibujo en Pixel Paint. Pulsa **Guardar** o usa Ctrl + S o ⌘ + S. Recupera archivos desde la Papelera haciendo clic en su nombre.
-- **RetroMusic** — Elige uno o varios archivos de audio de tu dispositivo para armar una lista de reproducción local.
-- **Terminal** — Escribe `ayuda` para explorar los comandos del escritorio simulado. Prueba `dir` y luego `ver Léeme.txt`.
-- **Órbita** — Usa las flechas o arrastra la nave para recoger estrellas y esquivar meteoritos.
+The wallpaper is alive: the lighthouse turns, the water glitters, and sunset becomes night at 7 pm.
 
-RetroOS guarda documentos, preferencias y récords en el almacenamiento local del navegador. La disponibilidad del almacenamiento al abrir archivos locales depende del navegador. Usa **Descargar** para conservar una copia de tus notas y dibujos fuera de RetroOS.
+## Use it offline
 
-## English
+Download [index.html](https://github.com/Perrodevs/RetroOS/raw/refs/heads/main/index.html) and open it. That single file is the whole system. Only RetroHub and the projects need a connection.
 
-RetroOS is a 1990s-inspired desktop simulator with a Spanish interface. Download [index.html](https://github.com/Perrodevs/RetroOS/raw/refs/heads/main/index.html) and open it in a browser. Everything runs offline in a single file.
+Your files stay in your browser. If you clear its data they’re gone, so use **Download** for anything you want to keep.
 
-- Click an icon to launch an app. Drag the title bar to move a window or double-click it to maximize. Open **Inicio** for the calculator and wallpaper settings.
-- Write notes or draw in **Pixel Paint**. Save with Ctrl + S or ⌘ + S. Click a file in **Papelera** to restore it.
-- Select local audio files in **RetroMusic** to create a playlist.
-- Type `ayuda` in **Terminal** to explore the simulated shell.
-- In **Órbita**, drag the ship or use the arrow keys to collect stars and dodge meteors.
+## Shortcuts
 
-Documents, preferences and high scores use browser storage. Local file storage support varies by browser. Use **Descargar** to export a separate copy of your notes and drawings.
+| Keys | What they do |
+| --- | --- |
+| Ctrl or ⌘ + Enter | Run the program in RetroCode |
+| Ctrl or ⌘ + S | Save in RetroCode, Notes and Pixel Paint |
+| ↑ and ↓ | Previous commands in the Terminal |
+| F | Flag a square in Minesweeper |
+
+You can also link straight to an app: [`/#code`](https://perrodevs.github.io/RetroOS/#code), [`/#mines`](https://perrodevs.github.io/RetroOS/#mines), [`/#music`](https://perrodevs.github.io/RetroOS/#music), [`/#hub`](https://perrodevs.github.io/RetroOS/#hub).
+
+## Make it yours
+
+Change `USER` in `src/js/apps/hub/github.js` to your GitHub name and RetroHub shows your projects. The desktop shortcuts are in `src/js/apps/projects.js`.
+
+## How it’s built
+
+```
+index.html            the finished system, built from src/
+src/
+  index.html          the page
+  styles/             one stylesheet per part
+  js/
+    main.js           turns everything on
+    system/           windows, taskbar, startup, sound, music, files, Mochi
+    art/              wallpaper, icons and banner, drawn with rectangles
+    apps/             one file per app
+      code/           RetroCode: editor, colors and program runner
+      hub/            RetroHub: reads GitHub and shows it
+scripts/build.js      joins src/ into index.html
+test/                 checks for the games, songs, files and editor
+```
+
+To change something, edit `src/` and build again. You need Node 20 or newer.
+
+```
+npm install
+npm run build
+npm test
+```
+
+### How RetroCode runs programs
+
+Your JavaScript runs in a worker inside a sandboxed frame. It can’t read RetroOS or its files, an endless loop won’t freeze the desktop, and Stop throws the whole thing away. Don’t paste code you don’t trust: it can still use the network.
+
+## License
+
+[MIT](LICENSE). Made by [poshoDEV](https://github.com/Perrodevs) with Claude.
