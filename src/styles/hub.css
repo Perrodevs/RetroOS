@@ -1,0 +1,152 @@
+/* RetroHub */
+.hub {
+  display: flex;
+  flex: 1 1 0 !important;
+  gap: 12px;
+  min-height: 0;
+}
+.who {
+  display: flex;
+  flex: 0 0 186px;
+  flex-direction: column;
+  gap: 9px;
+  padding: 2px;
+  overflow: auto;
+}
+.who h2,
+.head h2 {
+  margin: 0;
+  font-size: 21px;
+  overflow-wrap: anywhere;
+}
+.who p {
+  margin: 0;
+}
+.who .button {
+  text-align: center;
+}
+.avatar {
+  width: 128px;
+  height: 128px;
+  padding: 2px;
+}
+.repos,
+.view {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  min-height: 0;
+}
+.view iframe {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  padding: 2px;
+}
+.view > p {
+  margin: 14px 4px;
+}
+.facts {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 13px;
+}
+.entry .facts span {
+  flex: none;
+}
+.head .facts {
+  margin-top: 6px;
+}
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  border: 1px solid #111;
+}
+.up.go {
+  background-color: #1d7d4f;
+  color: white;
+  font-weight: bold;
+}
+.up.go:hover {
+  background-color: #24995f;
+}
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  align-items: center;
+}
+.crumbs > button:not(.up) {
+  padding: 5px 4px;
+  text-decoration: underline;
+}
+.crumbs > button:disabled {
+  color: #111;
+  text-decoration: none;
+  text-shadow: none;
+  font-weight: bold;
+}
+.crumbs > button:nth-last-child(2):not(:disabled) {
+  margin-left: 4px;
+}
+.source {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 12px;
+  overflow: auto;
+  background: #1b1d33;
+  color: #d6d9f5;
+  font:
+    13px/1.5 Menlo,
+    Consolas,
+    'Courier New',
+    monospace;
+  tab-size: 2;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.source i {
+  font-style: normal;
+}
+.picture {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  padding: 12px;
+  overflow: auto;
+  background: white;
+  place-items: center;
+}
+.picture img {
+  max-width: 100%;
+  image-rendering: auto;
+}
+
+@media (max-width: 650px) {
+  .hub {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .who {
+    flex: none;
+    flex-flow: row wrap;
+    align-items: center;
+  }
+  .who p {
+    flex-basis: 100%;
+  }
+  .avatar {
+    width: 56px;
+    height: 56px;
+  }
+  /* A small screen has room for the profile or the project, not both. */
+  .reading .who {
+    display: none;
+  }
+}

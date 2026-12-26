@@ -1,0 +1,324 @@
+/* RetroCode: a dark editor inside a gray window. */
+.ide {
+  --bg: #1b1d33;
+  --side: #24264a;
+  --line: #3a3d6b;
+  gap: 0;
+  padding: 3px 0 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / 164px minmax(0, 1fr);
+  overflow: hidden;
+  background: var(--side);
+  color: #d6d9f5;
+}
+.ide button {
+  color: inherit;
+}
+.ide button:hover:not(:disabled) {
+  background: #383c72;
+}
+.ide button:disabled {
+  color: #7175a6;
+  text-shadow: none;
+}
+
+.tree {
+  min-height: 0;
+  padding: 4px 0;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+}
+.treeHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 6px 12px;
+}
+.treeHead button {
+  padding: 1px 9px;
+  font-size: 20px;
+  line-height: 22px;
+}
+.leaf {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  padding: 5px 10px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.leaf.on {
+  background: #3f45a0;
+}
+.leaf i {
+  flex: none;
+  width: 20px;
+  color: #9aa0d8;
+  font:
+    bold 12px 'Courier New',
+    monospace;
+  text-align: center;
+}
+.leaf .JavaScript {
+  color: #ffd95c;
+}
+.leaf .HTML {
+  color: #ff9a6b;
+}
+.leaf .CSS {
+  color: #6bc7ff;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg);
+}
+.top {
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  background: var(--side);
+}
+.tabs {
+  display: flex;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs > span {
+  display: flex;
+  flex: none;
+  border-right: 1px solid var(--line);
+}
+.tab {
+  padding: 8px 2px 8px 11px;
+  white-space: nowrap;
+}
+.shut {
+  padding: 8px 8px;
+}
+.tabs .on {
+  background: var(--bg);
+  color: white;
+}
+.runner {
+  display: flex;
+  flex: none;
+}
+.runner button {
+  padding: 8px 10px;
+}
+.runner .go:not(:disabled) {
+  background: #1d7d4f;
+  color: white;
+  font-weight: bold;
+}
+.runner .go:hover:not(:disabled) {
+  background: #24995f;
+}
+.runner .halt:not(:disabled) {
+  color: #ff9797;
+}
+
+.editor {
+  display: flex;
+  flex: 1 1 0;
+  min-height: 60px;
+  overflow: hidden;
+}
+.gutter {
+  flex: none;
+  width: 44px;
+  overflow: hidden;
+}
+.paper {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.numbers,
+.colors,
+.paper textarea {
+  margin: 0;
+  padding: 8px 10px;
+  font:
+    14px/20px Menlo,
+    Consolas,
+    'Courier New',
+    monospace;
+  tab-size: 2;
+  white-space: pre;
+  letter-spacing: 0;
+}
+.numbers {
+  padding: 8px 8px 8px 0;
+  color: #7175a6;
+  text-align: right;
+}
+.colors {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.colors i {
+  font-style: normal;
+}
+.colors .comment,
+.source .comment {
+  color: #8b90c4;
+}
+.colors .string,
+.source .string {
+  color: #a8e88f;
+}
+.colors .number,
+.source .number {
+  color: #ffb27a;
+}
+.colors .word,
+.source .word {
+  color: #ff8fc7;
+}
+.colors .call,
+.source .call {
+  color: #7fd4ff;
+}
+.paper textarea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: none;
+  box-shadow: none;
+  color: transparent;
+  caret-color: white;
+}
+.paper textarea::selection {
+  background: #5a63d080;
+}
+
+.panel {
+  display: flex;
+  flex: 0 0 36%;
+  flex-direction: column;
+  min-height: 0;
+  border-top: 1px solid var(--line);
+}
+.previewing .panel {
+  flex-basis: 56%;
+}
+.panelHead {
+  padding: 6px 11px 4px;
+}
+.output {
+  flex: 1;
+  padding: 0 11px;
+  overflow: auto;
+  font:
+    14px/1.5 Menlo,
+    Consolas,
+    'Courier New',
+    monospace;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.line[data-n]::after {
+  content: ' ×' attr(data-n);
+  color: #9aa0d8;
+}
+.line.warn {
+  color: #ffd95c;
+}
+.line.error {
+  color: #ff9797;
+}
+.line.value {
+  color: #7fd4ff;
+}
+.line.done {
+  color: #8b90c4;
+}
+.line.in {
+  color: #9aa0d8;
+}
+.line.in::before {
+  content: '› ';
+}
+.prompt {
+  display: flex;
+  gap: 8px;
+  padding: 5px 11px 7px;
+  font:
+    14px Menlo,
+    Consolas,
+    'Courier New',
+    monospace;
+}
+.prompt input::placeholder {
+  color: #7175a6;
+}
+.preview {
+  flex: 1;
+  min-height: 0;
+}
+.preview iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.bottom {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 18px;
+  padding: 4px 18px 4px 12px;
+  background: #3f45a0;
+  color: white;
+  font-size: 13px;
+}
+.bottom .grow {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 650px) {
+  .ide {
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  }
+  .tree {
+    display: flex;
+    padding: 0;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .treeHead {
+    padding: 2px 4px 2px 10px;
+  }
+  .leaf {
+    width: auto;
+    white-space: nowrap;
+  }
+  .top {
+    flex-direction: column;
+  }
+  .runner {
+    border-bottom: 1px solid var(--line);
+  }
+  .paper textarea,
+  .colors,
+  .numbers {
+    font-size: 16px;
+  }
+}

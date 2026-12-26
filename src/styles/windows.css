@@ -1,0 +1,152 @@
+.win {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  min-width: min(220px, 100%);
+  min-height: min(120px, 100%);
+  max-width: 100%;
+  max-height: 100%;
+  padding: 4px;
+  box-shadow:
+    inset 1px 1px #fff,
+    inset -1px -1px #111,
+    inset 2px 2px #eee,
+    inset -2px -2px #777,
+    2px 3px #130c3555;
+}
+.win:focus {
+  outline: none;
+}
+.win.max {
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.title {
+  flex: none;
+  gap: 5px;
+  height: 28px;
+  padding: 3px 4px;
+  background: #777;
+  color: white;
+  font-weight: bold;
+  cursor: move;
+  touch-action: none;
+}
+.active > .title {
+  background: linear-gradient(90deg, #000078, #1263b4 78%, #68a9da);
+}
+.title span {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.title button {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 20px;
+  padding: 0 !important;
+  color: black;
+  font:
+    bold 17px/18px Arial,
+    sans-serif;
+}
+.title button:nth-last-child(2) {
+  margin-left: -4px;
+}
+.min {
+  width: 10px;
+  height: 3px;
+  margin-top: 9px;
+  background: black;
+}
+.square {
+  width: 12px;
+  height: 11px;
+  border: 2px solid;
+  border-top-width: 3px;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  padding: 10px;
+  overflow: auto;
+}
+.content > * {
+  flex-shrink: 0;
+}
+.content.tight {
+  gap: 4px;
+  padding: 4px 0 0;
+}
+.content p {
+  margin: 5px;
+  line-height: 1.5;
+}
+.status {
+  padding: 3px 5px;
+  border: 1px inset #fff;
+  font-size: 13px;
+}
+.grip {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 13px;
+  height: 13px;
+  cursor: nwse-resize;
+  touch-action: none;
+  background: repeating-linear-gradient(-45deg, #666 0 1px, #fff 1px 2px, transparent 2px 4px);
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+}
+.max .grip {
+  display: none;
+}
+
+.ask {
+  margin: auto;
+  width: min(400px, 94vw);
+  border: none;
+  color: #111;
+}
+.ask::backdrop {
+  background: #100f2655;
+}
+.ask .title {
+  cursor: default;
+}
+.ask .up {
+  min-width: 84px;
+}
+.askText {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+@media (max-width: 650px) {
+  .title {
+    height: 34px;
+  }
+  .title button {
+    width: 28px;
+    height: 26px;
+  }
+  .title button:nth-last-child(2) {
+    margin-left: 0;
+  }
+  .tools button,
+  .tools .button {
+    padding: 8px;
+  }
+  .grip {
+    display: none;
+  }
+}

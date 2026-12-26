@@ -1,0 +1,350 @@
+#desk,
+#wall,
+#icons {
+  position: absolute;
+  inset: 0;
+}
+#desk {
+  bottom: 42px;
+  overflow: hidden;
+}
+#desk.dragging iframe {
+  pointer-events: none;
+}
+#wall {
+  width: 100%;
+  height: 100%;
+}
+
+#icons {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  width: max-content;
+  height: min(100%, 740px);
+  padding: 12px 6px;
+  pointer-events: none;
+}
+.shortcut {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100px;
+  padding: 0;
+  pointer-events: auto;
+}
+.shortcut img {
+  width: clamp(32px, 6.2vh, 50px);
+  height: auto;
+  filter: drop-shadow(2px 2px 0 #120d344d);
+}
+.shortcut span {
+  padding: 1px 4px;
+  color: white;
+  line-height: 18px;
+  text-shadow:
+    1px 1px 1px #000,
+    0 1px 3px #000,
+    0 1px 4px #000;
+}
+.shortcut:hover span,
+.shortcut:focus-visible span {
+  background: #161c89;
+  outline: 1px dotted white;
+}
+.shortcut:hover img {
+  filter: brightness(1.16);
+}
+.shortcut:focus-visible {
+  outline: none;
+}
+
+#bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 100000;
+  display: flex;
+  gap: 6px;
+  height: 42px;
+  padding: 5px 5px 4px;
+  box-shadow:
+    inset 0 1px #fff,
+    inset 0 2px #ddd;
+}
+#bar button {
+  padding: 3px 9px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+#bar #start {
+  flex-shrink: 0;
+  font-size: 16px;
+  font-weight: bold;
+}
+#tasks {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+  padding-left: 6px;
+  border-left: 2px groove #fff;
+}
+#tasks button {
+  width: 222px;
+  min-width: 0;
+}
+#tasks span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#tray {
+  gap: 0;
+  padding: 0 3px;
+}
+#tray button {
+  padding: 4px;
+}
+#tray button:hover {
+  background: #ddd;
+}
+#clock {
+  margin: 0 8px;
+  white-space: nowrap;
+}
+
+#menu {
+  position: fixed;
+  bottom: 41px;
+  left: 3px;
+  z-index: 100001;
+  width: 236px;
+  max-height: calc(100% - 43px);
+  padding: 4px 4px 4px 36px;
+  overflow: auto;
+}
+#menu > b {
+  position: absolute;
+  inset: 4px auto 4px 4px;
+  padding: 7px 4px;
+  background: linear-gradient(#10166d, #366cbd);
+  color: white;
+  font-size: 21px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+#menu button {
+  width: 100%;
+  gap: 12px;
+  padding: 5px 10px;
+}
+#menu button:hover,
+#menu button:focus-visible,
+.entry:hover {
+  background: #071580;
+  color: white;
+}
+#menu hr {
+  margin: 3px 2px;
+  border: none;
+  border-top: 2px groove #fff;
+}
+
+#toast {
+  position: fixed;
+  right: 12px;
+  bottom: 54px;
+  z-index: 100005;
+  max-width: 90%;
+  padding: 12px;
+}
+
+#cat {
+  position: fixed;
+  bottom: 41px;
+  left: 0;
+  z-index: 99999;
+  padding: 0;
+  cursor: pointer;
+}
+#cat canvas {
+  display: block;
+  width: 54px;
+  height: 39px;
+}
+#cat:focus-visible {
+  outline-color: white;
+  outline-offset: 0;
+}
+.heart {
+  position: absolute;
+  top: -8px;
+  left: 20px;
+  color: #ff5294;
+  font-size: 20px;
+  text-shadow: 1px 1px #100f26;
+  animation: float 1s forwards;
+}
+@keyframes float {
+  to {
+    transform: translateY(-26px);
+    opacity: 0;
+  }
+}
+
+/* ----- Startup, log in and shut down ----- */
+#screen {
+  position: fixed;
+  inset: 0;
+  z-index: 200000;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  background: #04040c;
+  color: white;
+  transition: opacity 0.4s;
+}
+#screen.gone {
+  opacity: 0;
+}
+#screen h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: normal;
+}
+#screen p {
+  margin: 0;
+  color: #a9a8c9;
+}
+.off,
+.splash,
+.login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 20px;
+  text-align: center;
+}
+.crt img {
+  opacity: 0.32;
+  filter: grayscale(1);
+}
+.powerButton {
+  padding: 8px;
+  animation: breathe 2.4s infinite;
+}
+.powerButton img {
+  display: block;
+}
+.powerButton:hover {
+  animation: none;
+  filter: brightness(1.2);
+}
+.powerButton:focus-visible {
+  outline: 1px dotted white;
+  outline-offset: 2px;
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.55;
+  }
+}
+.bios {
+  place-self: start;
+  margin: 0;
+  padding: 26px;
+  font:
+    16px/1.55 'Courier New',
+    monospace;
+  color: #c9c9d9;
+  white-space: pre-wrap;
+}
+.splash h1 {
+  font:
+    italic 900 52px Arial,
+    sans-serif;
+  letter-spacing: -1px;
+}
+.splash h1 b {
+  color: #63b8ff;
+}
+.progress {
+  width: 216px;
+  height: 20px;
+  padding: 3px;
+  border: 2px solid #8a89ad;
+}
+.progress i {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, #3f8bff 0 12px, transparent 12px 15px);
+  animation: load 2.2s steps(14) both;
+}
+@keyframes load {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+.login {
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  background: linear-gradient(#10166d 0 14%, #2f66bd 14% 86%, #10166d 86%);
+}
+.login h1 {
+  text-shadow: 2px 2px #10166d;
+}
+.login input {
+  width: 210px;
+  color: #111;
+  font-size: 17px;
+}
+.login .up {
+  color: #111;
+  padding: 9px 14px;
+}
+#screen .login p {
+  color: #d5e2ff;
+}
+
+@media (max-height: 560px) {
+  #icons {
+    grid-template-rows: repeat(4, 1fr);
+  }
+}
+@media (max-width: 650px) {
+  #icons {
+    grid-template-rows: repeat(7, minmax(0, 88px));
+    padding-left: 0;
+    height: 100%;
+  }
+  .shortcut {
+    width: 92px;
+  }
+  #tasks {
+    overflow: auto;
+  }
+  #tasks span,
+  #tray #full {
+    display: none;
+  }
+  #bar #tasks button {
+    flex-shrink: 0;
+    width: auto;
+    padding: 5px;
+  }
+  #clock {
+    margin: 0 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .powerButton,
+  .heart {
+    animation: none;
+  }
+}
